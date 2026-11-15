@@ -102,6 +102,8 @@ This needs a `--no-traffic` deploy step and a manual or automated promotion step
 
 ## Region
 
+> **API and database:** see [GOOGLE_CLOUD_DEPLOYMENT_PLAN.md](GOOGLE_CLOUD_DEPLOYMENT_PLAN.md) (2026-11-15): they belong in `asia-south1` (Mumbai), next to the users, with backups in `asia-south2`. The us-central1 choice below is for the catalog and media stack only, for its free image egress.
+
 `us-central1` (Iowa) is the default because it is the cheapest region for this workload, checked 26 Oct 2026 against Google's [Cloud Run locations](https://docs.cloud.google.com/run/docs/locations) and [Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features) pages.
 
 | | us-central1 (Iowa) | europe-west1 (Belgium) | asia-south1 (Mumbai) | europe-central2 (Warsaw) |

@@ -13,3 +13,4 @@ if [ "$USE_DEPLOYER" = "1" ]; then export GOOGLE_IMPERSONATE_SERVICE_ACCOUNT="$D
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "Missing '$1'. Run in Cloud Shell or install it locally." >&2; exit 1; }; }
 say() { printf '\n== %s\n' "$*"; }
+

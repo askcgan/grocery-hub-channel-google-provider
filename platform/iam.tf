@@ -233,3 +233,4 @@ resource "google_project_iam_member" "db_scheduler_activation" {
   role    = google_project_iam_custom_role.sql_activation_scheduler.id
   member  = google_service_account.db_scheduler.member
 }
+

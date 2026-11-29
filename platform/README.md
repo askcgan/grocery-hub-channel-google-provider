@@ -67,3 +67,4 @@ Choosing **Private Service Access + Cloud Run Gen2 Direct VPC Egress** gives us:
 docker run --rm -v "$PWD/..":/w -w /w/platform --entrypoint sh hashicorp/terraform:1.9.8 \
   -c "terraform init -backend=false && terraform fmt -check -recursive && terraform validate && terraform test"
 ```
+

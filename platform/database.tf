@@ -105,3 +105,4 @@ resource "google_sql_user" "app" {
     ignore_changes = [password]
   }
 }
+

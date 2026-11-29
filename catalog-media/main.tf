@@ -28,6 +28,7 @@ locals {
 # services in the project use.
 resource "google_project_service" "apis" {
   for_each = toset([
+    "compute.googleapis.com",
     "storage.googleapis.com",
     "iam.googleapis.com",
     "iamcredentials.googleapis.com", # signed image links; OIDC tokens for Pub/Sub push

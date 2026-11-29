@@ -76,3 +76,4 @@ output "firebase_hosting_urls" {
     storefronts = { for k, s in google_firebase_hosting_site.storefronts : k => s.default_url }
   } : null
 }
+

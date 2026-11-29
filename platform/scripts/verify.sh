@@ -32,3 +32,4 @@ echo "  /actuator/threaddump -> HTTP ${HTTP_THREADDUMP} (expected 404)"
 [ "$HTTP_THREADDUMP" = "404" ] || { echo "FAIL: /actuator/threaddump must return 404!" >&2; exit 1; }
 
 say "All read-only platform checks passed."
+

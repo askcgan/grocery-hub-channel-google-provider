@@ -44,6 +44,24 @@ variable "media_cors_origins" {
   default     = ["*"]
 }
 
+variable "media_cdn_enabled" {
+  description = "Create the Cloud CDN backend bucket (immutable 1-year cache headers) in front of the public media bucket ($0 fixed monthly cost)."
+  type        = bool
+  default     = true
+}
+
+variable "media_cdn_load_balancer_enabled" {
+  description = "Create a dedicated HTTPS global forwarding rule for the media CDN (~$18/month fixed; requires COST_GUARD_ALLOW=load-balancer and media_cdn_domain)."
+  type        = bool
+  default     = false
+}
+
+variable "media_cdn_domain" {
+  description = "Custom domain for the media CDN (e.g. media-stage.groceryhub.in). When set with media_cdn_load_balancer_enabled, provisions a Google-managed TLS certificate."
+  type        = string
+  default     = ""
+}
+
 variable "topic_prefix" {
   description = "Prefix of the Pub/Sub topic names; must equal the API's app.messaging.pubsub.topic-prefix and the processor's PUBSUB_TOPIC_PREFIX."
   type        = string

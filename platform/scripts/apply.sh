@@ -16,3 +16,4 @@ read -r -p "Apply this plan to ${PROJECT_ID}? Type 'apply': " answer
 terraform apply -input=false tfplan
 rm -f tfplan
 say "Applied. Run ./scripts/verify.sh to verify endpoints and security gates."
+

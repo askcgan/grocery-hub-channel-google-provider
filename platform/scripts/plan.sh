@@ -25,3 +25,4 @@ terraform show -json tfplan > tfplan.json
 python3 "$COST_GUARD" tfplan.json || { rm -f tfplan tfplan.json; echo "Plan discarded: nothing can be applied." >&2; exit 1; }
 rm -f tfplan.json
 say "Review the plan above. Only after explicit owner approval, run: ./scripts/apply.sh"
+

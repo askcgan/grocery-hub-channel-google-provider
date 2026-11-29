@@ -42,3 +42,4 @@ provider "google-beta" {
     managed-by = "terraform"
   }
 }
+

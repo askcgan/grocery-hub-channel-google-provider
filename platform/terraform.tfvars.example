@@ -35,3 +35,4 @@ assistant_model = "claude-sonnet-4-5"
 
 # Switch to true after linking the Cloud Build GitHub App in this project
 create_cloudbuild_triggers = false
+

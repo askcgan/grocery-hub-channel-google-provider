@@ -36,3 +36,4 @@ resource "google_service_networking_connection" "private_vpc_connection" {
   reserved_peering_ranges = [google_compute_global_address.private_service_range.name]
   depends_on              = [google_project_service.apis]
 }
+

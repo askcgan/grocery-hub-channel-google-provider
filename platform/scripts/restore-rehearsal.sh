@@ -51,3 +51,4 @@ echo ""
 echo "IMPORTANT (Rule 1): Ask the owner for explicit approval before deleting ONLY ${SCRATCH_INSTANCE}:"
 echo "  gcloud sql instances patch ${SCRATCH_INSTANCE} --project=${PROJECT_ID} --no-deletion-protection"
 echo "  gcloud sql instances delete ${SCRATCH_INSTANCE} --project=${PROJECT_ID}"
+

@@ -67,3 +67,4 @@ resource "google_cloud_scheduler_job" "db_start_weekdays" {
     google_project_iam_member.db_scheduler_activation,
   ]
 }
+

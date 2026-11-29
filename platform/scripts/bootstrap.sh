@@ -114,3 +114,4 @@ for M in "${MEMBERS[@]}"; do
 done
 
 say "Bootstrap complete. Next: review terraform.tfvars, then run ./scripts/plan.sh"
+

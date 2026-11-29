@@ -1,0 +1,37 @@
+# Copy to terraform.tfvars (git-ignored) and set acknowledge_billable_resources = true when ready to plan/apply.
+acknowledge_billable_resources = false
+
+project_id         = "groceryhub-stage"
+environment        = "stage"
+region             = "asia-south1"
+backup_region      = "asia-south2"
+billing_account_id = "01117C-63500F-CD5FD5"
+budget_amount      = 35
+alert_emails       = [] # e.g. ["ops@example.com"] — set before apply (Decision D2)
+
+# Cloud SQL stage sizing (~$22/month active 65h/week + ~$3 SSD/backups)
+db_tier              = "db-custom-1-3840"
+db_high_availability = false
+db_disk_size_gb      = 10
+db_disk_limit_gb     = 20
+
+# Cloud Run stage scales to zero (min-instances = 0)
+api_min_instances = 0
+api_max_instances = 2
+
+# Set mount_secrets = false ONLY on the initial bootstrap apply before secret versions are added out of band,
+# then switch back to true once Secret Manager versions exist.
+mount_secrets = true
+
+# Firebase Hosting default *.web.app sites (Decision D3 & D4)
+create_firebase_sites        = true
+tenant_slugs                 = ["dakshin-basket", "grocery-hub-principal"]
+storefront_platform_domains  = "web.app"
+cors_allowed_origin_patterns = "https://groceryhub-stage-ops.web.app,https://groceryhub-stage-dakshin-basket.web.app,https://groceryhub-stage-grocery-hub-principal.web.app"
+media_public_base_url        = "https://groceryhub-channel-media.web.app"
+
+# Read-only console assistant (Decision D7)
+assistant_model = "claude-sonnet-4-5"
+
+# Switch to true after linking the Cloud Build GitHub App in this project
+create_cloudbuild_triggers = false

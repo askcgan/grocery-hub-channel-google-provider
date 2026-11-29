@@ -67,6 +67,32 @@ class CostGuard(unittest.TestCase):
     def test_deletes_cost_nothing_new(self):
         self.assertEqual(guard([sql("db-perf-optimized-N-8") | {"change": {"actions": ["delete"], "after": None}}])[0], 0)
 
+    def test_platform_stage_and_prod_shapes(self):
+        stage_changes = [
+            sql("db-custom-1-3840", "ENTERPRISE", "ZONAL", cache=False, limit=20),
+            change("google_compute_network.main", "google_compute_network", {"name": "grocery-hub-stage-vpc"}),
+            change("google_compute_subnetwork.serverless", "google_compute_subnetwork", {"ip_cidr_range": "10.10.0.0/24"}),
+            change("google_service_networking_connection.private_vpc_connection", "google_service_networking_connection", {}),
+            run_service(0, 2, cpu="1"),  # api
+            run_service(0, 3, cpu="1"),  # dummy-gateway
+            run_service(0, 2, cpu="1"),  # assistant
+            change("google_cloud_run_v2_job.api_migrate", "google_cloud_run_v2_job", {}),
+            change("google_cloud_scheduler_job.db_stop_weeknights", "google_cloud_scheduler_job", {}),
+            change("google_secret_manager_secret.secrets[\"channel-api-db-password\"]", "google_secret_manager_secret", {}),
+            change("google_billing_budget.project[0]", "google_billing_budget", {}),
+        ]
+        code, out = guard(stage_changes)
+        self.assertEqual(code, 0, out)
+
+        prod_changes = [
+            sql("db-custom-2-7680", "ENTERPRISE", "ZONAL", cache=False, limit=50),
+            run_service(1, 4, cpu="1"),  # prod API keeps 1 instance warm
+            run_service(0, 2, cpu="1"),  # prod assistant scales to zero
+        ]
+        self.assertEqual(guard(prod_changes)[0], 1)  # blocked without explicit allowance
+        code_prod, out_prod = guard(prod_changes, allow="run-always-on")
+        self.assertEqual(code_prod, 0, out_prod)
+
     def test_unreadable_plan(self):
         p = subprocess.run([sys.executable, str(GUARD), "/nonexistent.json"], capture_output=True, text=True)
         self.assertEqual(p.returncode, 2)

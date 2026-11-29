@@ -422,6 +422,12 @@ resource "google_cloud_run_v2_service" "api" {
         name  = "GATEWAY_BASE_URL"
         value = local.gateway_enabled ? google_cloud_run_v2_service.dummy_gateway[0].uri : ""
       }
+      env {
+        # Where the gateway posts payment and refund results (review finding P1-5). The service cannot read its own
+        # .uri (cycle), so this uses Cloud Run's deterministic URL: https://SERVICE-PROJECT_NUMBER.REGION.run.app
+        name  = "GATEWAY_CALLBACK_URL"
+        value = "${local.api_url}/api/v1/webhooks/gateway/payment"
+      }
 
       dynamic "env" {
         for_each = var.mount_secrets ? {

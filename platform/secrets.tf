@@ -14,6 +14,9 @@ locals {
     "geo-subject-salt",
     "assistant-anthropic-api-key",
     "otp-provider-config",
+    # Password for the one stage admin that docs/launch/scripts/seed-stage.sh enables (review finding P0-1). Read by
+    # the person running the seed (gcloud secrets versions access); no service account is granted access to it.
+    "stage-admin-password",
   ])
 
   secret_replica_locations = local.is_prod ? [var.region, var.backup_region] : [var.region]

@@ -33,7 +33,16 @@ locals {
   db_disk_limit_gb = var.db_disk_limit_gb > 0 ? var.db_disk_limit_gb : (local.is_prod ? 50 : 20)
   api_max_inst     = var.api_max_instances > 0 ? var.api_max_instances : (local.is_prod ? 4 : 2)
   gateway_enabled  = var.enable_dummy_gateway != null ? var.enable_dummy_gateway : !local.is_prod
-  budget_amount    = var.budget_amount > 0 ? var.budget_amount : (local.is_prod ? 230 : 35)
+  api_url          = "https://grocery-hub-channel-api-${data.google_project.this.number}.${var.region}.run.app"
+  # The budget must be in the billing account's own currency (review finding P1-8); scripts/plan.sh reads it from the
+  # billing account and passes budget_currency_code. Default amounts are the same money in each currency
+  # (about $35 stage / $230 prod).
+  budget_currency = upper(var.budget_currency_code)
+  budget_defaults = {
+    USD = { stage = 35, prod = 230 }
+    INR = { stage = 3000, prod = 19500 }
+  }
+  budget_amount    = var.budget_amount > 0 ? var.budget_amount : local.budget_defaults[local.budget_currency][local.is_prod ? "prod" : "stage"]
   docs_bucket_name = "${var.project_id}-tenant-documents"
   pubsub_agent     = "serviceAccount:service-${data.google_project.this.number}@gcp-sa-pubsub.iam.gserviceaccount.com"
 }

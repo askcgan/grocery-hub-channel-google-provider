@@ -16,7 +16,7 @@ resource "google_monitoring_notification_channel" "email" {
   depends_on = [google_project_service.apis]
 }
 
-# ---- Billing budget ($35 on stage, alerts at 50%, 90%, 100%) -------------------------------------------------------
+# ---- Billing budget (about $35 / ₹3000 on stage, in the billing account currency, alerts at 50%, 90%, 100%) -------------------------------------------------------
 
 resource "google_billing_budget" "project" {
   count           = var.enable_billing_budget ? 1 : 0
@@ -31,7 +31,7 @@ resource "google_billing_budget" "project" {
 
   amount {
     specified_amount {
-      currency_code = var.budget_currency_code
+      currency_code = local.budget_currency
       units         = tostring(local.budget_amount)
     }
   }

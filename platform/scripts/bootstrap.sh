@@ -69,6 +69,9 @@ gcloud iam service-accounts describe "$DEPLOYER_SA" --project="$PROJECT_ID" >/de
     --display-name="Terraform deployer (platform)" \
     --description="Runs Terraform for platform/. Impersonated by authorized humans; never has user-managed keys."
 
+# roles/iam.serviceAccountUser (iam.serviceAccounts.actAs) is needed to create Cloud Run services/jobs, Cloud Scheduler
+# jobs (oauth_token) and Cloud Build triggers that run as the runtime service accounts; without it the first apply fails
+# with "Permission 'iam.serviceaccounts.actAs' denied".
 for ROLE in \
   roles/artifactregistry.admin \
   roles/billing.costsManager \
@@ -81,6 +84,7 @@ for ROLE in \
   roles/iam.roleAdmin \
   roles/iam.securityAdmin \
   roles/iam.serviceAccountAdmin \
+  roles/iam.serviceAccountUser \
   roles/logging.configWriter \
   roles/monitoring.admin \
   roles/pubsub.admin \

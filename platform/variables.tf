@@ -51,15 +51,19 @@ variable "enable_billing_budget" {
 }
 
 variable "budget_amount" {
-  description = "Monthly budget threshold in budget_currency_code. Defaults to 35 on stage and 230 on prod when 0."
+  description = "Monthly budget threshold in budget_currency_code. When 0: USD 35 stage / 230 prod, INR 3000 stage / 19500 prod."
   type        = number
   default     = 0
 }
 
 variable "budget_currency_code" {
-  description = "ISO 4217 currency code matching the billing account (e.g. USD or INR)."
+  description = "ISO 4217 currency of the billing account (USD or INR). scripts/plan.sh reads it from the billing account; a budget in any other currency is rejected by the Billing API."
   type        = string
   default     = "USD"
+  validation {
+    condition     = contains(["USD", "INR"], upper(var.budget_currency_code))
+    error_message = "budget_currency_code must be USD or INR (the billing account's currency); add a default amount in main.tf for any other currency."
+  }
 }
 
 variable "alert_emails" {

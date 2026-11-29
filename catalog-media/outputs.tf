@@ -15,12 +15,7 @@ output "media_bucket" {
 
 output "media_public_base_url" {
   description = "Base URL the API puts in front of processed image keys (APP_MEDIA_PUBLIC_BASE_URL)."
-  value       = var.media_cdn_domain != "" ? "https://${var.media_cdn_domain}" : "https://storage.googleapis.com/${google_storage_bucket.media.name}"
-}
-
-output "media_cdn_backend_bucket" {
-  description = "Cloud CDN backend bucket name when media_cdn_enabled = true."
-  value       = var.media_cdn_enabled ? google_compute_backend_bucket.media_cdn[0].name : null
+  value       = "https://storage.googleapis.com/${google_storage_bucket.media.name}"
 }
 
 output "service_accounts" {
@@ -70,7 +65,7 @@ output "app_env" {
     }
     api = {
       APP_MEDIA_INGEST_ENABLED       = "true"
-      APP_MEDIA_PUBLIC_BASE_URL      = var.media_cdn_domain != "" ? "https://${var.media_cdn_domain}" : "https://storage.googleapis.com/${google_storage_bucket.media.name}"
+      APP_MEDIA_PUBLIC_BASE_URL      = "https://storage.googleapis.com/${google_storage_bucket.media.name}"
       APP_MEDIA_ORIGINALS_PROVIDER   = "gcs"
       APP_MEDIA_ORIGINALS_BUCKET     = google_storage_bucket.originals.name
       APP_MEDIA_PUSH_SERVICE_ACCOUNT = google_service_account.pusher.email

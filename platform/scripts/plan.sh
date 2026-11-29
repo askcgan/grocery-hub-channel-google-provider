@@ -18,7 +18,11 @@ fi
 terraform init -input=false -reconfigure "${BACKEND[@]}"
 terraform fmt -check -recursive || { echo "Run 'terraform fmt -recursive' first." >&2; exit 1; }
 terraform validate
-terraform plan -input=false -var="project_id=${PROJECT_ID}" -var="region=${REGION}" "$@" -out=tfplan
+# The budget must use the billing account's currency (review finding P1-8): read it rather than assume USD.
+CURRENCY="$(gcloud billing accounts describe "${BILLING_ACCOUNT}" --format='value(currencyCode)' 2>/dev/null || true)"
+[ -n "${CURRENCY}" ] || { echo "Cannot read the currency of billing account ${BILLING_ACCOUNT} (need billing.accounts.get)." >&2; exit 1; }
+echo "Billing account currency: ${CURRENCY}"
+terraform plan -input=false -var="project_id=${PROJECT_ID}" -var="region=${REGION}" -var="budget_currency_code=${CURRENCY}" "$@" -out=tfplan
 
 say "Cost guard"
 terraform show -json tfplan > tfplan.json

@@ -6,7 +6,7 @@ environment        = "stage"
 region             = "asia-south1"
 backup_region      = "asia-south2"
 billing_account_id = "01117C-63500F-CD5FD5"
-budget_amount      = 35
+budget_amount      = 0  # 0 = default for the billing account currency (USD 35 / INR 3000 on stage); scripts/plan.sh detects the currency
 alert_emails       = [] # e.g. ["ops@example.com"] — set before apply (Decision D2)
 
 # Cloud SQL stage sizing (~$22/month active 65h/week + ~$3 SSD/backups)

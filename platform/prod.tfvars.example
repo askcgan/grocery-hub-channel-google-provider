@@ -1,0 +1,26 @@
+# Production example variables (Phase 2 — DO NOT APPLY in Phase 1; used only to verify `terraform plan` for prod).
+# Note: api_min_instances = 1 is intentional in prod (~$55/mo always-on instance); pass COST_GUARD_ALLOW=run-always-on
+# after a cost review when planning prod.
+acknowledge_billable_resources = false
+
+project_id         = "groceryhub-prod"
+environment        = "prod"
+region             = "asia-south1"
+backup_region      = "asia-south2"
+billing_account_id = "01117C-63500F-CD5FD5"
+budget_amount      = 230
+alert_emails       = []
+
+db_tier              = "db-custom-2-7680"
+db_high_availability = false # Zonal + PITR + Delhi cross-region backups at launch; HA later
+db_disk_size_gb      = 20
+db_disk_limit_gb     = 50
+
+api_min_instances    = 1
+api_max_instances    = 4
+enable_dummy_gateway = false # Prod uses Cashfree
+mount_secrets        = true
+
+create_firebase_sites      = true
+create_cloudbuild_triggers = false
+
